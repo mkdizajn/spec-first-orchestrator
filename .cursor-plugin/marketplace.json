@@ -1,0 +1,16 @@
+{
+  "name": "spec-first-orchestrator",
+  "owner": {
+    "name": "Your Team"
+  },
+  "metadata": {
+    "description": "Super-admin orchestration layer for Spec-First Framework. Plans cross-repo epics, owns shared contracts, fans work out to product repos, and aggregates status."
+  },
+  "plugins": [
+    {
+      "name": "spec-first-orchestrator",
+      "source": ".",
+      "description": "Multi-repo epic orchestration: /epic, /fanout, /contract-sync, /epic-status"
+    }
+  ]
+}

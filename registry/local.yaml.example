@@ -1,0 +1,14 @@
+# Optional per-developer path overrides (copy to registry/local.yaml — gitignored)
+#
+# Use when your ON-DISK folder names differ from registry logical names.
+# Example: Nexus Platform logical names → your existing clone folders
+
+repos:
+  backend-api:
+    local_path: ../python-api          # logical: backend-api → actual: python-api
+  admin-bff:
+    local_path: ../symfony-admin       # logical: admin-bff → actual: symfony-admin
+  admin-portal:
+    local_path: ../react-admin         # logical: admin-portal → actual: react-admin
+  user-app:
+    local_path: ../react-fe            # logical: user-app → actual: react-fe

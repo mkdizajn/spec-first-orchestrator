@@ -1,0 +1,50 @@
+# Nexus Platform multi-repo registry
+# Used by /epic, /fanout, /contract-sync, /epic-status to resolve repo roles, paths, and rollout order.
+#
+# Copy registry/local.yaml.example → registry/local.yaml to override paths per machine.
+
+product: Nexus Platform
+product_slug: nexus-platform
+framework_repo: git@git.example.com:your-org/spec-first-framework.git
+orchestrator_repo: git@git.example.com:your-org/spec-first-orchestrator.git
+
+# Relative paths from this orchestrator repo root in a multi-root Cursor workspace.
+repos:
+  backend-api:
+    role: backend-api
+    stack: [python-3.12, fastapi, postgres, pytest]
+    git: git@git.example.com:nexus-platform/backend-api.git
+    local_path: ../backend-api
+    contract_owner: true
+    description: Core REST API — owns shared contracts (DTOs, capability flags, endpoints)
+
+  admin-bff:
+    role: admin-bff
+    stack: [php, symfony]
+    git: git@git.example.com:nexus-platform/admin-bff.git
+    local_path: ../admin-bff
+    forwards_from: backend-api
+    description: Admin middleware / BFF — forwards backend-api responses to admin-portal unchanged
+
+  admin-portal:
+    role: admin-frontend
+    stack: [react-19, typescript, vitest]
+    git: git@git.example.com:nexus-platform/admin-portal.git
+    local_path: ../admin-portal
+    consumes_from: admin-bff
+    description: Admin React app — consumes BFF capability flags and renders CTAs
+
+  user-app:
+    role: user-frontend
+    stack: [react-19, typescript]
+    git: git@git.example.com:nexus-platform/user-app.git
+    local_path: ../user-app
+    consumes_from: backend-api
+    description: End-user React app — optional; not on admin-only epic paths by default
+
+# Role semantics for rollout_order in epics
+roles:
+  producer: Defines the shared contract; must complete SPEC/DESIGN before consumers implement
+  relay: Middleware — forwards or maps contract fields without changing semantics
+  consumer: Frontend or client — implements UI/behavior against the contract
+  observer: Optional repo that reads contract but does not block rollout

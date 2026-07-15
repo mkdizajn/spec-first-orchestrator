@@ -1,0 +1,13 @@
+# IDE / OS
+.DS_Store
+*.swp
+*.swo
+.idea/
+*.iml
+.vscode/
+
+# Local workspace overrides (per-developer path layout)
+registry/local.yaml
+
+# Ephemeral fan-out logs
+.fanout-logs/

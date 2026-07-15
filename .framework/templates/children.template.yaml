@@ -1,0 +1,34 @@
+# children.yaml template — machine-readable map of epic → child specs across repos
+
+epic: EPIC-XXX-slug
+name: Human-readable epic name
+jira_epic: ''
+status: DRAFT  # DRAFT | APPROVED | IN_PROGRESS | COMPLETE
+
+rollout_order:
+  - producer-repo
+  - relay-repo
+  - consumer-repo
+
+children:
+  - repo: producer-repo
+    spec_id: "001"
+    spec_slug: feature-slug
+    spec_folder: specs/001-feature-slug
+    role: producer
+    contract_sections:
+      - section-id
+    jira: ""
+    notes: Defines the shared contract
+
+  - repo: consumer-repo
+    spec_id: "002"
+    spec_slug: feature-slug-ui
+    spec_folder: specs/002-feature-slug-ui
+    role: consumer
+    contract_sections:
+      - section-id
+    jira: ""
+    depends_on:
+      - producer-repo
+    notes: Implements UI against contract

@@ -1,0 +1,32 @@
+{
+  "folders": [
+    {
+      "name": "spec-first-orchestrator",
+      "path": "spec-first-orchestrator"
+    },
+    {
+      "name": "backend-api",
+      "path": "backend-api"
+    },
+    {
+      "name": "admin-bff",
+      "path": "admin-bff"
+    },
+    {
+      "name": "admin-portal",
+      "path": "admin-portal"
+    },
+    {
+      "name": "user-app",
+      "path": "user-app"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.git": true,
+      "**/node_modules": true,
+      "**/__pycache__": true,
+      "**/.venv": true
+    }
+  }
+}

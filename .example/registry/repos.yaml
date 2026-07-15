@@ -1,0 +1,45 @@
+# Nexus Platform multi-repo registry (example — copy to orchestrator/registry/repos.yaml)
+
+product: Nexus Platform
+product_slug: nexus-platform
+framework_repo: git@git.example.com:your-org/spec-first-framework.git
+orchestrator_repo: git@git.example.com:your-org/spec-first-orchestrator.git
+
+repos:
+  backend-api:
+    role: backend-api
+    stack: [python-3.12, fastapi, postgres, pytest]
+    git: git@git.example.com:nexus-platform/backend-api.git
+    local_path: ../backend-api
+    contract_owner: true
+    description: Core REST API — owns shared contracts
+
+  admin-bff:
+    role: admin-bff
+    stack: [php, symfony]
+    git: git@git.example.com:nexus-platform/admin-bff.git
+    local_path: ../admin-bff
+    forwards_from: backend-api
+    description: Admin middleware — forwards backend-api responses unchanged
+
+  admin-portal:
+    role: admin-frontend
+    stack: [react-19, typescript, vitest]
+    git: git@git.example.com:nexus-platform/admin-portal.git
+    local_path: ../admin-portal
+    consumes_from: admin-bff
+    description: Admin React UI — consumes BFF capability flags
+
+  user-app:
+    role: user-frontend
+    stack: [react-19, typescript]
+    git: git@git.example.com:nexus-platform/user-app.git
+    local_path: ../user-app
+    consumes_from: backend-api
+    description: End-user React app (optional)
+
+roles:
+  producer: Defines shared contract; SPEC/DESIGN before consumers
+  relay: Middleware — forward fields unchanged
+  consumer: Frontend/client against contract
+  observer: Reads contract; not on critical path

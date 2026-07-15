@@ -1,0 +1,53 @@
+epic: EPIC-001-member-invitation-renewal
+name: Member invitation renewal (expired invitations)
+jira_epic: NEXUS-INVITE
+status: IN_PROGRESS
+
+rollout_order:
+  - backend-api
+  - admin-bff
+  - admin-portal
+
+children:
+  - repo: backend-api
+    spec_id: "001"
+    spec_slug: member-invitation-renewal
+    spec_folder: specs/001-member-invitation-renewal
+    role: producer
+    contract_sections:
+      - capability-flags
+    jira: NEXUS-101
+    notes: >
+      Defines capability-flag matrix and renewal via existing resend route.
+      Owner of CONTRACT.md section capability-flags.
+
+  - repo: admin-bff
+    spec_id: "002"
+    spec_slug: member-invitations-bff
+    spec_folder: specs/002-member-invitations-bff
+    role: relay
+    contract_sections:
+      - capability-flags
+    depends_on:
+      - backend-api
+    jira: NEXUS-102
+    notes: >
+      Forward can_resend_invitation and can_revoke_invitation unchanged
+      on member list responses.
+
+  - repo: admin-portal
+    spec_id: "003"
+    spec_slug: member-invitation-ui
+    spec_folder: specs/003-member-invitation-ui
+    role: consumer
+    contract_sections:
+      - capability-flags
+      - capability-flags-cta-labels
+      - member-display-name
+    depends_on:
+      - backend-api
+      - admin-bff
+    jira: NEXUS-103
+    notes: >
+      Renew CTA from flags; member full name; invitation i18n.
+      Must reference EPIC-001 CONTRACT.md — not duplicate flag table.

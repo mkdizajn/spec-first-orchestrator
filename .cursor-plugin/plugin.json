@@ -1,0 +1,14 @@
+{
+  "name": "spec-first-orchestrator",
+  "displayName": "Spec-First Orchestrator",
+  "description": "Multi-repo orchestration layer for Spec-First Framework — epics, contracts, fan-out, and cross-repo status",
+  "version": "0.1.0",
+  "author": {
+    "name": "Your Team"
+  },
+  "repository": "git@git.example.com:your-org/spec-first-orchestrator.git",
+  "license": "MIT",
+  "keywords": ["spec-driven", "multi-repo", "orchestration", "epic", "contract-sync"],
+  "skills": "./skills",
+  "commands": "./.cursor/commands"
+}
